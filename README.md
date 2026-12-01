@@ -28,11 +28,7 @@ Open `app/index.html` in a browser. Progress is saved in that browser (localStor
 ## Deploy to Azure (one time, ~5 minutes)
 
 1. Open **Azure Cloud Shell** (Bash) at https://shell.azure.com.
-2. Run:
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/arunkoneru/ai-prep-roadmap/main/deploy/azure-setup.sh -o setup.sh
-   ```
-   The repo is private, so if that fails, paste the contents of `deploy/azure-setup.sh` into a file in Cloud Shell instead. Then run `bash setup.sh`.
+2. Copy `deploy/azure-setup.sh` into Cloud Shell: either use **Manage files → Upload**, or run `nano setup.sh`, paste the script, and save. Then run `bash setup.sh` (or `bash azure-setup.sh` if uploaded).
 3. The script creates a resource group, a **Free** Static Web App and a small storage account, then prints a deployment token.
 4. Add the token as a GitHub Actions secret named `AZURE_STATIC_WEB_APPS_API_TOKEN` (the script prints the exact link), then re-run the **Deploy to Azure Static Web Apps** workflow.
 5. Open the URL the script prints and sign in with GitHub.
