@@ -13,6 +13,9 @@ STORAGE="${STORAGE:-aiprep$RANDOM$RANDOM}"
 STORAGE="${STORAGE:0:24}"
 
 echo "Subscription: $(az account show --query name -o tsv)"
+echo "Registering resource providers (first time only)..."
+az provider register -n Microsoft.Web --wait -o none
+az provider register -n Microsoft.Storage --wait -o none
 echo "Creating resource group $RG in $LOCATION..."
 az group create -n "$RG" -l "$LOCATION" -o none
 
