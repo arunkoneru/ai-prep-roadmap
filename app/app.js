@@ -162,6 +162,14 @@
     return v === "both" || (roles || []).includes(v);
   }
 
+  const svgI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICON = {
+    flag: svgI('<path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/>'),
+    pace: svgI('<path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>'),
+    clock: svgI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    layers: svgI('<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>')
+  };
+
   // ---------- views ----------
   function viewDashboard() {
     const total = totalHours(), done = doneHours();
@@ -186,45 +194,67 @@
       if (nextItems.length >= 4) break;
     }
 
-    return `
-      <div class="grid stats">
-        <div class="card stat"><div class="label">Overall progress</div><div class="value">${pct(done, total)}%</div>
-          <div class="bar"><span style="width:${pct(done, total)}%"></span></div>
-          <div class="hint">${r1(done)} of ${total} planned hours</div></div>
-        <div class="card stat"><div class="label">Current phase</div><div class="value" style="font-size:1.05rem">${esc(cur.title)}</div>
-          <div class="hint">${pct(phaseDoneHours(cur), phaseHours(cur))}% done · planned ${fmtShort(curPlan.start)} to ${fmtShort(curPlan.end)}</div></div>
-        <div class="card stat"><div class="label">Finish at ${hpw} h/week</div><div class="value">${fmt(finishPlan)}</div>
-          <div class="hint">${r1(remaining / hpw)} weeks of work left</div></div>
-        <div class="card stat"><div class="label">At your logged pace</div><div class="value">${finishPace ? fmt(finishPace) : "–"}</div>
-          <div class="hint">${pace ? r1(pace) + " h/week over the last 4 weeks" : "Shows after 2 weeks of logged study time"}</div></div>
-      </div>
+    const overall = pct(done, total);
+    const curPct = pct(phaseDoneHours(cur), phaseHours(cur));
+    const phasesDone = R.phases.filter(p => phaseDoneHours(p) >= phaseHours(p) - 0.01).length;
+    const curIdx = R.phases.indexOf(cur);
+    const C = 2 * Math.PI * 52;
+    const hour = today.getHours();
+    const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
-      ${behind ? `<div class="card section" style="border-color:var(--warn)"><strong>You're behind the plan for ${esc(cur.title)}.</strong> <span class="muted">That's fine. Either raise hours per week in Settings or accept the later date above. Don't skip the project; it's what interviews ask about.</span></div>` : ""}
+    return `
+      <section class="hero">
+        <div class="hero-main">
+          <div class="eyebrow">${greet} · Phase ${curIdx} of ${R.phases.length - 1}</div>
+          <h2 class="hero-title">${esc(cur.title)}</h2>
+          <p class="hero-sub">Planned ${fmtShort(curPlan.start)} – ${fmtShort(curPlan.end)} · ${curPct}% of this phase done</p>
+          <div class="hero-bar"><span style="width:${curPct}%"></span></div>
+          <div class="hero-actions">
+            <button class="btn light" data-go="roadmap">Continue learning</button>
+            <button class="btn ghost" data-go="log">Log study time</button>
+          </div>
+        </div>
+        <div class="ring" role="img" aria-label="Overall progress ${overall} percent">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-track"/><circle cx="60" cy="60" r="52" class="ring-fill" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - overall / 100)}"/></svg>
+          <div class="ring-label"><strong>${overall}%</strong><span>${r1(done)} / ${total} h</span></div>
+        </div>
+      </section>
+
+      ${behind ? `<div class="notice"><strong>You're behind the plan for ${esc(cur.title)}.</strong> That's fine. Raise hours per week in Settings or accept the later date. Don't skip the project; it's what interviews ask about.</div>` : ""}
+
+      <div class="grid stats section">
+        <div class="card stat"><div class="stat-icon">${ICON.flag}</div><div class="label">Finish at ${hpw} h/week</div><div class="value">${fmt(finishPlan)}</div>
+          <div class="hint">${r1(remaining / hpw)} weeks of work left</div></div>
+        <div class="card stat"><div class="stat-icon">${ICON.pace}</div><div class="label">At your logged pace</div><div class="value">${finishPace ? fmt(finishPace) : "–"}</div>
+          <div class="hint">${pace ? r1(pace) + " h/week, last 4 weeks" : "Shows after 2 weeks of logging"}</div></div>
+        <div class="card stat"><div class="stat-icon">${ICON.clock}</div><div class="label">Hours logged</div><div class="value">${r1(loggedHours())}</div>
+          <div class="hint">${state.log.length} study session${state.log.length === 1 ? "" : "s"}</div></div>
+        <div class="card stat"><div class="stat-icon">${ICON.layers}</div><div class="label">Phases complete</div><div class="value">${phasesDone}<small> / ${R.phases.length}</small></div>
+          <div class="hint">${R.phases.length - phasesDone} to go</div></div>
+      </div>
 
       <div class="grid two section">
         <div class="card">
-          <h2>Up next</h2>
-          <ul class="checks" style="margin-top:8px">
-            ${nextItems.slice(0, 4).map(n => `<li><span class="badge core" style="margin:2px 0 0">${esc(n.p.id.toUpperCase())}</span><label>${md(n.text)}</label>${n.hours ? `<span class="hrs">${n.hours} h</span>` : ""}</li>`).join("") || "<li>Everything is done. Go get the offer.</li>"}
+          <div class="card-head"><h2>Up next</h2><a href="#roadmap" data-go="roadmap" class="link-more">Roadmap →</a></div>
+          <ul class="next">
+            ${nextItems.slice(0, 4).map(n => `<li><span class="phase-dot">P${esc(n.p.id.slice(1))}</span><span class="next-text">${md(n.text)}</span>${n.hours ? `<span class="hrs">${n.hours} h</span>` : ""}</li>`).join("") || "<li>Everything is done. Go get the offer.</li>"}
           </ul>
-          <p class="small" style="margin:10px 0 0"><a href="#roadmap" data-go="roadmap">Open the roadmap →</a></p>
         </div>
         <div class="card">
-          <h2>Weekly habits</h2>
-          <ol class="habits small" style="margin-top:8px">${R.habits.map(h => `<li>${esc(h)}</li>`).join("")}</ol>
+          <div class="card-head"><h2>Weekly habits</h2></div>
+          <ol class="habits">${R.habits.map(h => `<li>${esc(h)}</li>`).join("")}</ol>
         </div>
       </div>
 
       <div class="card section">
-        <h2>Timeline</h2>
-        <p class="muted small" style="margin:4px 0 12px">Starts ${fmt(pl[0].start)} at ${hpw} hours a week. The red line is today. Change the pace in Settings and every date moves.</p>
+        <div class="card-head"><h2>Timeline</h2><span class="muted small">From ${fmt(pl[0].start)} · ${hpw} h/week</span></div>
         <div class="timeline">
-          ${pl.map(x => {
+          ${pl.map((x, i) => {
             const left = ((x.start.getTime() - start) / span) * 100;
             const width = ((x.end.getTime() - x.start.getTime()) / span) * 100;
             const p = pct(phaseDoneHours(x.phase), x.hours);
             return `<div class="tl-row">
-              <div class="name" title="${esc(x.phase.title)}">${esc(x.phase.title)}</div>
+              <div class="name" title="${esc(x.phase.title)}"><span class="tl-num">${i}</span>${esc(x.phase.title)}</div>
               <div class="tl-track" title="${fmtShort(x.start)} – ${fmtShort(x.end)} · ${x.hours} h">
                 <div class="tl-seg" style="left:${left}%;width:${width}%"><span style="width:${p}%"></span></div>
                 <div class="tl-today" style="left:${todayPos}%"></div>
@@ -232,6 +262,7 @@
               <div class="pct">${p}%</div></div>`;
           }).join("")}
         </div>
+        <p class="muted small" style="margin:12px 0 0">The marker is today. Change hours per week in Settings and every date moves.</p>
       </div>`;
   }
 
@@ -252,9 +283,9 @@
         const topics = p.topics.filter(t => visible(t.roles));
         return `<details class="phase" ${p.id === cur.id ? "open" : ""} data-phase="${p.id}">
           <summary>
-            <div><h2>${idx}. ${esc(p.title)} ${roleBadges(p.roles)}</h2>
-              <div class="meta">${ph} h · ~${r1(x.weeks)} weeks · ${fmtShort(x.start)} – ${fmtShort(x.end)}</div></div>
-            <div class="meta">${pct(pd, ph)}%</div>
+            <div class="phase-head"><span class="phase-num ${pct(pd, ph) === 100 ? "done" : ""}">${pct(pd, ph) === 100 ? "✓" : idx}</span><div><h2>${esc(p.title)} ${roleBadges(p.roles)}</h2>
+              <div class="meta">${ph} h · ~${r1(x.weeks)} weeks · ${fmtShort(x.start)} – ${fmtShort(x.end)}</div></div></div>
+            <div class="meta pct-big">${pct(pd, ph)}%</div>
             <div class="bar"><span style="width:${pct(pd, ph)}%"></span></div>
           </summary>
           <div class="phase-body">
