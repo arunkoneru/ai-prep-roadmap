@@ -3,7 +3,7 @@
 A personal web app holding a structured roadmap to prepare for **AI Engineer** and **Forward Deployed Engineer (FDE)** roles, built around a data/ETL architecture background.
 
 - 9 phases, ~350 hours: Python & backend → Azure & DevOps → LLM foundations → RAG → Agents & MCP → Evals & LLMOps → FDE skills → Interview prep
-- Curated courses and resources per phase (core vs optional, free vs paid) and a portfolio project per phase
+- Curated courses and resources per phase (core vs optional, all free) and a portfolio project per phase
 - Progress tracking, study-time log, skills self-assessment
 - Adjustable pace: change hours/week and every date recalculates
 - Works on phone and desktop; progress syncs across devices when deployed to Azure

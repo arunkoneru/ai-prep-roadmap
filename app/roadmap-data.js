@@ -1,7 +1,7 @@
 /*
  * Roadmap content. Hours are estimates of focused study/build time.
  * Roles: "AIE" = AI Engineer, "FDE" = Forward Deployed Engineer.
- * Resource cost: "Free", "Paid", "Free/Paid" (free to audit, paid certificate or extras).
+ * Resource cost: every resource is free. Paid exams and memberships are skipped on purpose.
  * IDs are stable keys for saved progress. Do not rename an id once you have progress on it.
  */
 window.ROADMAP = {
@@ -54,9 +54,9 @@ window.ROADMAP = {
         { id: "p1r2", title: "Pydantic documentation", url: "https://docs.pydantic.dev/latest/", type: "Docs", cost: "Free", priority: "core" },
         { id: "p1r3", title: "pytest: Get started", url: "https://docs.pytest.org/en/stable/getting-started.html", type: "Docs", cost: "Free", priority: "core" },
         { id: "p1r4", title: "Docker: Get started", url: "https://docs.docker.com/get-started/", type: "Docs", cost: "Free", priority: "core" },
-        { id: "p1r5", title: "Real Python tutorials (async, typing, testing)", url: "https://realpython.com/", type: "Articles", cost: "Free/Paid", priority: "core" },
-        { id: "p1r6", title: "Fluent Python, 2nd ed. (Luciano Ramalho)", url: "https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/", type: "Book", cost: "Paid", priority: "optional" },
-        { id: "p1r7", title: "Python Testing with pytest, 2nd ed. (Brian Okken)", url: "https://pragprog.com/titles/bopytest2/python-testing-with-pytest-second-edition/", type: "Book", cost: "Paid", priority: "optional" }
+        { id: "p1r5", title: "Real Python tutorials (async, typing, testing)", url: "https://realpython.com/", type: "Articles", cost: "Free", priority: "core", note: "Most tutorials are free. You don't need the membership." },
+        { id: "p1r6f", title: "Beyond the Basic Stuff with Python (Al Sweigart, free online edition)", url: "https://inventwithpython.com/beyond/", type: "Book", cost: "Free", priority: "optional" },
+        { id: "p1r7f", title: "Real Python: Effective Python Testing With pytest", url: "https://realpython.com/pytest-python-testing/", type: "Article", cost: "Free", priority: "optional" }
       ],
       project: {
         id: "p1p",
@@ -87,11 +87,11 @@ window.ROADMAP = {
         { id: "p2t7", title: "Cost control: budgets, free tiers, scale to zero", hours: 1, roles: ["AIE", "FDE"] }
       ],
       resources: [
-        { id: "p2r1", title: "Microsoft Learn: Azure Fundamentals (AZ-900) learning path", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/", type: "Course", cost: "Free/Paid", priority: "core", note: "Exam is optional. The learning path is the value." },
+        { id: "p2r1", title: "Microsoft Learn: Azure Fundamentals (AZ-900) learning path", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/", type: "Course", cost: "Free", priority: "core", note: "The learning path is free. Skip the paid exam." },
         { id: "p2r2", title: "Azure Container Apps documentation", url: "https://learn.microsoft.com/en-us/azure/container-apps/", type: "Docs", cost: "Free", priority: "core" },
         { id: "p2r3", title: "GitHub Actions documentation", url: "https://docs.github.com/en/actions", type: "Docs", cost: "Free", priority: "core" },
         { id: "p2r4", title: "Bicep documentation and Learn modules", url: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/", type: "Docs", cost: "Free", priority: "core" },
-        { id: "p2r5", title: "Azure Developer Associate (AZ-204) learning path, selected modules", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/", type: "Course", cost: "Free/Paid", priority: "optional" },
+        { id: "p2r5", title: "Azure Developer Associate (AZ-204) learning path, selected modules", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/", type: "Course", cost: "Free", priority: "optional", note: "Learning path only; skip the paid exam." },
         { id: "p2r6", title: "HashiCorp Terraform tutorials", url: "https://developer.hashicorp.com/terraform/tutorials", type: "Course", cost: "Free", priority: "optional" }
       ],
       project: {
@@ -123,7 +123,7 @@ window.ROADMAP = {
         { id: "p3t7", title: "Model landscape: frontier vs open-weight, choosing on quality, cost and latency; local models with Ollama", hours: 3, roles: ["AIE", "FDE"] }
       ],
       resources: [
-        { id: "p3r1", title: "AI Engineering (Chip Huyen, 2025), chapters 1 to 5", url: "https://github.com/chiphuyen/aie-book", type: "Book", cost: "Paid", priority: "core", note: "The core textbook for this whole roadmap. Chapters map to Phases 3 to 6." },
+        { id: "p3r1f", title: "Chip Huyen's blog (LLM apps in production, agents, GenAI platforms)", url: "https://huyenchip.com/blog/", type: "Articles", cost: "Free", priority: "core", note: "Free essays by the author of the AI Engineering book. They cover the same ground as Phases 3 to 6." },
         { id: "p3r2", title: "3Blue1Brown: Neural networks series (incl. transformers and attention)", url: "https://www.3blue1brown.com/topics/neural-networks", type: "Video", cost: "Free", priority: "core" },
         { id: "p3r3", title: "Anthropic prompt engineering interactive tutorial", url: "https://github.com/anthropics/prompt-eng-interactive-tutorial", type: "Course", cost: "Free", priority: "core" },
         { id: "p3r4", title: "Anthropic Academy courses (Claude API, MCP, agents)", url: "https://anthropic.skilljar.com/", type: "Course", cost: "Free", priority: "core" },
@@ -133,7 +133,7 @@ window.ROADMAP = {
         { id: "p3r8", title: "DeepLearning.AI short courses (pick prompting and function calling ones)", url: "https://www.deeplearning.ai/short-courses/", type: "Course", cost: "Free", priority: "optional" },
         { id: "p3r9", title: "Hugging Face LLM Course", url: "https://huggingface.co/learn/llm-course", type: "Course", cost: "Free", priority: "optional" },
         { id: "p3r10", title: "Andrej Karpathy: Neural Networks Zero to Hero", url: "https://karpathy.ai/zero-to-hero.html", type: "Video", cost: "Free", priority: "optional", note: "Deep dive. Do it if you enjoy the math; not required for these roles." },
-        { id: "p3r11", title: "Microsoft: Generative AI for Beginners", url: "https://github.com/microsoft/generative-ai-for-beginners", type: "Course", cost: "Free", priority: "optional" },
+        { id: "p3r11", title: "Microsoft: Generative AI for Beginners", url: "https://github.com/microsoft/generative-ai-for-beginners", type: "Course", cost: "Free", priority: "core" },
         { id: "p3r12", title: "Instructor: structured outputs for LLMs", url: "https://python.useinstructor.com/", type: "Docs", cost: "Free", priority: "optional" }
       ],
       project: {
@@ -169,10 +169,10 @@ window.ROADMAP = {
         { id: "p4r2", title: "Azure AI Search documentation (vector and hybrid search)", url: "https://learn.microsoft.com/en-us/azure/search/", type: "Docs", cost: "Free", priority: "core" },
         { id: "p4r3", title: "pgvector", url: "https://github.com/pgvector/pgvector", type: "Docs", cost: "Free", priority: "core" },
         { id: "p4r4", title: "Ragas: RAG evaluation framework", url: "https://docs.ragas.io/", type: "Docs", cost: "Free", priority: "core" },
-        { id: "p4r5", title: "AI Engineering (Chip Huyen), chapter 6: RAG and agents", url: "https://github.com/chiphuyen/aie-book", type: "Book", cost: "Paid", priority: "core" },
+        { id: "p4r5f", title: "Azure AI Search: Retrieval-augmented generation overview", url: "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview", type: "Docs", cost: "Free", priority: "core" },
         { id: "p4r6", title: "Pinecone Learning Center (vector search concepts)", url: "https://www.pinecone.io/learn/", type: "Articles", cost: "Free", priority: "optional" },
         { id: "p4r7", title: "LlamaIndex documentation", url: "https://docs.llamaindex.ai/", type: "Docs", cost: "Free", priority: "optional" },
-        { id: "p4r8", title: "DeepLearning.AI short courses on RAG (advanced retrieval, evaluation)", url: "https://www.deeplearning.ai/short-courses/", type: "Course", cost: "Free", priority: "optional" }
+        { id: "p4r8", title: "DeepLearning.AI short courses on RAG (advanced retrieval, evaluation)", url: "https://www.deeplearning.ai/short-courses/", type: "Course", cost: "Free", priority: "core" }
       ],
       project: {
         id: "p4p",
@@ -244,12 +244,12 @@ window.ROADMAP = {
         { id: "p6r2", title: "Eugene Yan: Patterns for Building LLM-based Systems & Products", url: "https://eugeneyan.com/writing/llm-patterns/", type: "Article", cost: "Free", priority: "core" },
         { id: "p6r3", title: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/", type: "Docs", cost: "Free", priority: "core" },
         { id: "p6r4", title: "Langfuse documentation (tracing, evals)", url: "https://langfuse.com/docs", type: "Docs", cost: "Free", priority: "core" },
-        { id: "p6r5", title: "AI Engineering (Chip Huyen), chapters 3, 4, 7 to 10", url: "https://github.com/chiphuyen/aie-book", type: "Book", cost: "Paid", priority: "core" },
-        { id: "p6r6", title: "AI Evals for Engineers & PMs (Hamel Husain & Shreya Shankar)", url: "https://maven.com/parlance-labs/evals", type: "Course", cost: "Paid", priority: "optional", note: "Excellent but expensive. Take it if your employer will pay." },
+        { id: "p6r5f", title: "Applied LLMs: What We Learned from a Year of Building with LLMs", url: "https://applied-llms.org/", type: "Article", cost: "Free", priority: "core" },
+        { id: "p6r6f", title: "Hamel Husain: Creating an LLM-as-a-Judge That Drives Business Results", url: "https://hamel.dev/blog/posts/llm-judge/", type: "Article", cost: "Free", priority: "core" },
         { id: "p6r7", title: "Arize Phoenix (open-source tracing and evals)", url: "https://phoenix.arize.com/", type: "Docs", cost: "Free", priority: "optional" },
         { id: "p6r8", title: "Full Stack Deep Learning: LLM Bootcamp", url: "https://fullstackdeeplearning.com/llm-bootcamp/", type: "Video", cost: "Free", priority: "optional" },
         { id: "p6r9", title: "Made With ML (MLOps)", url: "https://madewithml.com/", type: "Course", cost: "Free", priority: "optional" },
-        { id: "p6r10", title: "Azure AI Engineer Associate (AI-102) certification", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/", type: "Course", cost: "Free/Paid", priority: "optional", note: "Useful signal for Azure-heavy employers. Check the current exam outline before booking." }
+        { id: "p6r10", title: "Azure AI Engineer Associate (AI-102) learning path", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/", type: "Course", cost: "Free", priority: "optional", note: "Learning path only; skip the paid exam." }
       ],
       project: {
         id: "p6p",
@@ -279,11 +279,11 @@ window.ROADMAP = {
         { id: "p7t6", title: "Managing ambiguity, scope and expectations; saying no well", hours: 3, roles: ["FDE"] }
       ],
       resources: [
-        { id: "p7r1", title: "The Mom Test (Rob Fitzpatrick)", url: "https://www.momtestbook.com/", type: "Book", cost: "Paid", priority: "core", note: "Short book on asking customers questions that get honest answers." },
+        { id: "p7r1f", title: "Y Combinator Startup School (watch 'How to Talk to Users')", url: "https://www.startupschool.org/", type: "Course", cost: "Free", priority: "core", note: "Free. Teaches customer discovery questions that get honest answers." },
         { id: "p7r2", title: "Google Technical Writing courses", url: "https://developers.google.com/tech-writing", type: "Course", cost: "Free", priority: "core" },
-        { id: "p7r3", title: "The Pragmatic Engineer newsletter (search: forward deployed engineers)", url: "https://newsletter.pragmaticengineer.com/", type: "Article", cost: "Free/Paid", priority: "core" },
+        { id: "p7r3f", title: "Storytelling with Data blog (presenting data to executives)", url: "https://www.storytellingwithdata.com/blog", type: "Articles", cost: "Free", priority: "core" },
         { id: "p7r4", title: "Palantir blog (posts on the FDE / Delta role)", url: "https://blog.palantir.com/", type: "Article", cost: "Free", priority: "optional" },
-        { id: "p7r5", title: "The Trusted Advisor (Maister, Green, Galford)", url: "https://trustedadvisor.com/books/the-trusted-advisor", type: "Book", cost: "Paid", priority: "optional" }
+        { id: "p7r5f", title: "Azure Well-Architected Framework (enterprise design trade-offs)", url: "https://learn.microsoft.com/en-us/azure/well-architected/", type: "Docs", cost: "Free", priority: "optional" }
       ],
       project: {
         id: "p7p",
@@ -311,16 +311,15 @@ window.ROADMAP = {
         { id: "p8t4", title: "FDE case and decomposition interviews: vague customer problem to a plan", hours: 4, roles: ["FDE"] },
         { id: "p8t5", title: "Behavioural: 8 to 10 STAR stories from your 20 years (leadership, conflict, customer impact)", hours: 4, roles: ["AIE", "FDE"] },
         { id: "p8t6", title: "Resume, LinkedIn and GitHub polish; target list and applications", hours: 2, roles: ["AIE", "FDE"] },
-        { id: "p8t7", title: "Mock interviews (peer or paid)", hours: 4, roles: ["AIE", "FDE"] }
+        { id: "p8t7", title: "Mock interviews with peers (swap with other people preparing)", hours: 4, roles: ["AIE", "FDE"] }
       ],
       resources: [
-        { id: "p8r1", title: "NeetCode 150 / roadmap", url: "https://neetcode.io/roadmap", type: "Practice", cost: "Free/Paid", priority: "core" },
+        { id: "p8r1", title: "NeetCode roadmap (NeetCode 150 with free video solutions)", url: "https://neetcode.io/roadmap", type: "Practice", cost: "Free", priority: "core", note: "The free roadmap and videos are enough. Skip the Pro plan." },
         { id: "p8r2", title: "Tech Interview Handbook (coding, behavioural, resume)", url: "https://www.techinterviewhandbook.org/", type: "Docs", cost: "Free", priority: "core" },
-        { id: "p8r3", title: "Generative AI System Design Interview (Aminian & Sheng, ByteByteGo)", url: "https://bytebytego.com/", type: "Book", cost: "Paid", priority: "core" },
-        { id: "p8r4", title: "System Design Interview Vol. 1 (Alex Xu)", url: "https://bytebytego.com/", type: "Book", cost: "Paid", priority: "core" },
-        { id: "p8r5", title: "Designing Data-Intensive Applications (Martin Kleppmann)", url: "https://dataintensive.net/", type: "Book", cost: "Paid", priority: "optional", note: "You will know much of it; skim for distributed systems vocabulary." },
-        { id: "p8r6", title: "Exponent (mock interviews, AI/ML system design)", url: "https://www.tryexponent.com/", type: "Practice", cost: "Paid", priority: "optional" },
-        { id: "p8r7", title: "interviewing.io (anonymous mock interviews)", url: "https://interviewing.io/", type: "Practice", cost: "Paid", priority: "optional" }
+        { id: "p8r3f", title: "Chip Huyen: Building A Generative AI Platform (GenAI system design)", url: "https://huyenchip.com/blog/", type: "Article", cost: "Free", priority: "core", note: "Find it on the blog. Use it as your mental model for GenAI design rounds." },
+        { id: "p8r4f", title: "The System Design Primer", url: "https://github.com/donnemartin/system-design-primer", type: "Docs", cost: "Free", priority: "core" },
+        { id: "p8r5f", title: "ByteByteGo YouTube channel (short system design explainers)", url: "https://www.youtube.com/@ByteByteGo", type: "Video", cost: "Free", priority: "optional" },
+        { id: "p8r6f", title: "Hello Interview (free system design guides)", url: "https://www.hellointerview.com/", type: "Docs", cost: "Free", priority: "optional" },
       ],
       project: {
         id: "p8p",
