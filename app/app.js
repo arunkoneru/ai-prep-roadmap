@@ -268,9 +268,9 @@
 
             <h3>Courses & resources</h3>
             <ul class="checks">
-              ${p.resources.map(r => checkItem(r.id,
+              ${[...p.resources].sort((a, b) => rank(a) - rank(b)).map(r => checkItem(r.id,
                 `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>
-                 <span class="badge ${r.priority}">${r.priority === "core" ? "Core" : "Optional"}</span><span class="badge cost">${esc(r.type)} · ${esc(r.cost)}</span>
+                 ${r.start ? `<span class="badge start">Start here</span>` : `<span class="badge ${r.priority}">${r.priority === "core" ? "Core" : "Optional"}</span>`}<span class="badge cost">${esc(r.type)} · Free</span>
                  ${r.note ? `<span class="note">${esc(r.note)}</span>` : ""}`, "")).join("")}
             </ul>
 
@@ -287,6 +287,7 @@
         </details>`;
       }).join("")}`;
   }
+  const rank = r => (r.start ? 0 : r.priority === "core" ? 1 : 2);
   function checkItem(id, labelHtml, right) {
     const done = !!state.done[id];
     return `<li class="${done ? "is-done" : ""}"><input type="checkbox" id="c_${id}" data-check="${id}" ${done ? "checked" : ""}>
