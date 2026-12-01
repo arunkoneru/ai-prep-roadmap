@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>AI Prep Roadmap</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M8 22l6-12 4 8 2-4 4 8' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>AI Prep Roadmap</h1>
+        <p class="subtitle">AI Engineer + Forward Deployed Engineer</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="syncStatus" class="chip" title="Where your progress is saved">Local</span>
+      <a id="authLink" class="chip link" href="/.auth/logout" hidden>Sign out</a>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="dashboard" aria-selected="true">Dashboard</button>
+    <button role="tab" data-tab="roadmap">Roadmap</button>
+    <button role="tab" data-tab="log">Study log</button>
+    <button role="tab" data-tab="skills">Skills</button>
+    <button role="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="foot">Progress saves automatically. <span id="lastSaved"></span></footer>
+
+  <script src="roadmap-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
