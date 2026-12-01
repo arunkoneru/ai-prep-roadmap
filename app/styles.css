@@ -54,9 +54,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand h1 { font-size: 1.1rem; }
 .subtitle { margin: 0; color: var(--muted); font-size: .85rem; }
-.logo { width: 34px; height: 34px; border-radius: 9px; background: var(--accent);
-  mask: none; display: inline-block; position: relative; flex: none; }
-.logo::after { content: ""; position: absolute; inset: 9px 7px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: skewX(-12deg); opacity: .9; }
+.logo { width: 36px; height: 36px; border-radius: 9px; flex: none; display: block; }
 .topbar-right { display: flex; gap: 6px; align-items: center; }
 .chip { font-size: .78rem; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; text-decoration: none; }
 .chip.ok { color: var(--done); }

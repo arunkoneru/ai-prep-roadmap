@@ -12,6 +12,23 @@
       ]
     },
     {
+      "route": "/icons/*",
+      "allowedRoles": [
+        "anonymous",
+        "authenticated"
+      ]
+    },
+    {
+      "route": "/sw.js",
+      "allowedRoles": [
+        "anonymous",
+        "authenticated"
+      ],
+      "headers": {
+        "cache-control": "no-cache"
+      }
+    },
+    {
       "route": "/api/*",
       "allowedRoles": [
         "authenticated"
@@ -34,6 +51,7 @@
     "rewrite": "/index.html",
     "exclude": [
       "/api/*",
+      "/icons/*",
       "*.{js,css,json,webmanifest,svg,png,ico}"
     ]
   },
@@ -43,5 +61,8 @@
   },
   "platform": {
     "apiRuntime": "node:20"
+  },
+  "mimeTypes": {
+    ".webmanifest": "application/manifest+json"
   }
 }

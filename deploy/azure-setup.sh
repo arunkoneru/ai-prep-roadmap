@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-time Azure setup for AI Prep Roadmap. Run in Azure Cloud Shell (Bash): https://shell.azure.com
-# Creates: resource group, Static Web App (Free tier), storage account for progress sync.
+# Creates: resource group, Static Web App (Free tier, connected to the GitHub repo), storage account for progress sync.
 # Expected cost: Static Web App Free = $0. Storage = a few cents per month.
 set -euo pipefail
 
@@ -23,29 +23,17 @@ az storage account create -n "$STORAGE" -g "$RG" -l "$LOCATION" \
 CONN=$(az storage account show-connection-string -n "$STORAGE" -g "$RG" --query connectionString -o tsv)
 
 echo "Creating Static Web App $APP (Free tier)..."
-az staticwebapp create -n "$APP" -g "$RG" -l "$LOCATION" --sku Free -o none
+echo "You will be asked to sign in to GitHub with a one-time code. Azure then adds the deploy workflow and its secret to the repo."
+az staticwebapp create -n "$APP" -g "$RG" -l "$LOCATION" --sku Free \
+  --source "https://github.com/$REPO" --branch main \
+  --app-location app --api-location api --output-location "" \
+  --login-with-github -o none
 
 echo "Configuring app settings..."
 az staticwebapp appsettings set -n "$APP" -g "$RG" \
   --setting-names "STORAGE_CONNECTION_STRING=$CONN" "ALLOWED_GITHUB_USERS=$GITHUB_USER" -o none
 
-TOKEN=$(az staticwebapp secrets list -n "$APP" -g "$RG" --query properties.apiKey -o tsv)
 HOST=$(az staticwebapp show -n "$APP" -g "$RG" --query defaultHostname -o tsv)
 
-if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
-  gh secret set AZURE_STATIC_WEB_APPS_API_TOKEN -R "$REPO" --body "$TOKEN"
-  gh workflow run azure-static-web-apps.yml -R "$REPO" || true
-  echo "GitHub secret set and deployment started."
-else
-  echo
-  echo "Last step: add this deployment token as a GitHub secret."
-  echo "  1. Open https://github.com/$REPO/settings/secrets/actions/new"
-  echo "  2. Name: AZURE_STATIC_WEB_APPS_API_TOKEN"
-  echo "  3. Value (copy the line below, keep it private):"
-  echo
-  echo "$TOKEN"
-  echo
-  echo "  4. Then open https://github.com/$REPO/actions and re-run 'Deploy to Azure Static Web Apps'."
-fi
 echo
 echo "Your app will be at: https://$HOST  (sign in with GitHub as $GITHUB_USER)"

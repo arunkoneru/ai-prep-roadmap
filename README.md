@@ -18,8 +18,15 @@ app/                         static front end (no build step)
 api/                         Azure Functions (managed by Static Web Apps)
   src/functions/progress.js  GET/PUT /api/progress → one JSON blob per user in Azure Storage
 deploy/azure-setup.sh        one-time Azure setup (run in Azure Cloud Shell)
-.github/workflows/           deploys on every push to main
+.github/workflows/           added by Azure during setup; deploys on every push to main
 ```
+
+## Install as an app
+
+Open the site, sign in, then:
+- **Laptop (Chrome or Edge):** click the install icon in the address bar.
+- **iPhone (Safari):** Share → Add to Home Screen.
+- **Android (Chrome):** menu → Install app.
 
 ## Run locally
 
@@ -29,8 +36,8 @@ Open `app/index.html` in a browser. Progress is saved in that browser (localStor
 
 1. Open **Azure Cloud Shell** (Bash) at https://shell.azure.com.
 2. Copy `deploy/azure-setup.sh` into Cloud Shell: either use **Manage files → Upload**, or run `nano setup.sh`, paste the script, and save. Then run `bash setup.sh` (or `bash azure-setup.sh` if uploaded).
-3. The script creates a resource group, a **Free** Static Web App and a small storage account, then prints a deployment token.
-4. Add the token as a GitHub Actions secret named `AZURE_STATIC_WEB_APPS_API_TOKEN` (the script prints the exact link), then re-run the **Deploy to Azure Static Web Apps** workflow.
+3. The script creates a resource group, a **Free** Static Web App and a small storage account. It asks you to sign in to GitHub with a one-time code; Azure then commits a deploy workflow to this repo and the first deployment starts (about 2 minutes).
+4. Every later push to `main` redeploys automatically.
 5. Open the URL the script prints and sign in with GitHub.
 
 ### Cost
