@@ -238,6 +238,14 @@ ul.checks a { font-weight: 600; }
 .project ul.checks input[type=checkbox]:checked { background: var(--grad); }
 textarea { width: 100%; min-height: 80px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; resize: vertical; }
 
+.res-kind { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; margin-right: 8px; vertical-align: -5px; }
+.res-kind svg { width: 13px; height: 13px; }
+.res-kind.vid { background: rgba(239, 68, 68, .12); color: #ef4444; }
+.res-kind.read { background: var(--surface-2); color: var(--muted); }
+details.refs { margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 14px; }
+details.refs > summary { cursor: pointer; padding: 12px 0; font-weight: 700; font-size: .88rem; color: var(--text-2); }
+details.refs[open] > summary { border-bottom: 1px solid var(--border); }
+
 /* ---------- forms & buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 9px 18px; cursor: pointer; font-weight: 600; font-size: .9rem; transition: transform .15s, box-shadow .15s; }
 .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }

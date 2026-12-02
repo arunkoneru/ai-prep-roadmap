@@ -1,6 +1,6 @@
 // Service worker: makes the app installable and usable offline.
 // Network first (so updates show up right away), cached copy when offline.
-const CACHE = "aiprep-v3";
+const CACHE = "aiprep-v4";
 const SHELL = ["/", "/index.html", "/styles.css", "/app.js", "/roadmap-data.js", "/manifest.webmanifest", "/icons/logo.svg", "/icons/icon-192.png"];
 
 self.addEventListener("install", e => {

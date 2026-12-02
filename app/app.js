@@ -292,17 +292,21 @@
             <p style="margin-top:0">${esc(p.summary)}</p>
             <div class="callout"><strong>Your edge:</strong> ${esc(p.leverage)}</div>
 
-            <h3>Topics</h3>
+            <h3>Watch & learn</h3>
             <ul class="checks">
-              ${topics.map(t => checkItem(t.id, `${esc(t.title)} ${roleBadges(t.roles)}`, t.hours + " h")).join("") || `<li class="muted">No topics for this filter.</li>`}
+              ${p.resources.filter(r => r.format === "video").sort((a, b) => rank(a) - rank(b)).map(resItem).join("")}
             </ul>
 
-            <h3>Courses & resources</h3>
+            <details class="refs">
+              <summary>Read & reference while you build <span class="muted">(${p.resources.filter(r => r.format !== "video").length})</span></summary>
+              <ul class="checks">
+                ${p.resources.filter(r => r.format !== "video").sort((a, b) => rank(a) - rank(b)).map(resItem).join("")}
+              </ul>
+            </details>
+
+            <h3>Skills to cover</h3>
             <ul class="checks">
-              ${[...p.resources].sort((a, b) => rank(a) - rank(b)).map(r => checkItem(r.id,
-                `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>
-                 ${r.start ? `<span class="badge start">Start here</span>` : `<span class="badge ${r.priority}">${r.priority === "core" ? "Core" : "Optional"}</span>`}<span class="badge cost">${esc(r.type)} · Free</span>
-                 ${r.note ? `<span class="note">${esc(r.note)}</span>` : ""}`, "")).join("")}
+              ${topics.map(t => checkItem(t.id, `${esc(t.title)} ${roleBadges(t.roles)}`, t.hours + " h")).join("") || `<li class="muted">No topics for this filter.</li>`}
             </ul>
 
             ${p.project ? `<h3>Phase project</h3>
@@ -319,6 +323,15 @@
       }).join("")}`;
   }
   const rank = r => (r.start ? 0 : r.priority === "core" ? 1 : 2);
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  const BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8"/></svg>';
+  function resItem(r) {
+    const vid = r.format === "video";
+    return checkItem(r.id,
+      `<span class="res-kind ${vid ? "vid" : "read"}" title="${vid ? "Video" : "Reading"}">${vid ? PLAY : BOOK}</span><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>
+       ${r.start ? `<span class="badge start">Start here</span>` : `<span class="badge ${r.priority}">${r.priority === "core" ? "Core" : "Optional"}</span>`}<span class="badge cost">${esc(r.type)} · Free</span>
+       ${r.note ? `<span class="note">${esc(r.note)}</span>` : ""}`, "");
+  }
   function checkItem(id, labelHtml, right) {
     const done = !!state.done[id];
     return `<li class="${done ? "is-done" : ""}"><input type="checkbox" id="c_${id}" data-check="${id}" ${done ? "checked" : ""}>
